@@ -1,17 +1,16 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
+  "versionCode": 3,
+  "versionName": "1.0.2",
   "minSupportedVersion": 1,
-  "releaseDate": "2026-12-07T15:29:06Z",
-  "apkUrl": "https://github.com/JishnuPG-tech/SmartFleet/releases/download/v1.0.1/smartfleet-release.apk",
+  "releaseDate": "2026-12-07T15:59:16Z",
+  "apkUrl": "https://github.com/JishnuPG-tech/SmartFleet/releases/download/v1.0.2/smartfleet-release.apk",
   "apkSize": 18408714,
   "apkSizeMb": "17.6",
-  "sha256": "4ead803732e1dd4d860b05dcc57d6816b929ac39dae1c1b483b52b12cdc073d3",
-  "title": "SmartFleet v1.0.1 (No GPS Tracking)",
-  "releaseNotes": "Removed all GPS tracking and location permission prompts from Driver and Admin screens.",
+  "sha256": "03231e9cf81082f284cf9bf445c0046c1f8d3c149267ec1b7c2b4845c249683b",
+  "title": "SmartFleet v1.0.2 (Supabase Connected)",
+  "releaseNotes": "Configured SUPABASE_URL so Admin and Driver login connect to the live Supabase Edge Function.",
   "changelog": [
-    "Removed GPS tracking foreground service and location permission prompts",
-    "Removed map, Live Track in Google Maps, and Get Directions from Admin"
+    "Connected APK to live Supabase Edge Function"
   ],
   "mandatory": false
 }
