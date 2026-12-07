@@ -17,7 +17,6 @@ import com.example.data.local.UserEntity
 import com.example.data.remote.SyncBackendMode
 import com.example.data.repository.SmartFleetRepository
 import com.example.hardware.GpsReading
-import com.example.hardware.GpsTrackingForegroundService
 import com.example.hardware.LocationTracker
 import com.example.i18n.AppLanguage
 import com.example.ui.theme.ThemeMode
@@ -340,7 +339,7 @@ class SmartFleetViewModel(application: Application) : AndroidViewModel(applicati
         if (gpsJob?.isActive == true) return
         _isTrackingGps.value = true
         runCatching {
-            GpsTrackingForegroundService.startTracking(getApplication(), activeShipmentId)
+            // GPS tracking disabled
         }
         gpsJob = viewModelScope.launch {
             locationTracker.trackLiveLocation(intervalMs = 2000L).collect { reading ->
@@ -370,7 +369,7 @@ class SmartFleetViewModel(application: Application) : AndroidViewModel(applicati
 
     fun stopGpsTracking() {
         runCatching {
-            GpsTrackingForegroundService.stopTracking(getApplication())
+            // GPS tracking disabled
         }
         gpsJob?.cancel()
         gpsJob = null

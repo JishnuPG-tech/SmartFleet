@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         val notifGranted = permissions[Manifest.permission.POST_NOTIFICATIONS] ?: true
-        val fineLocGranted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] ?: false
+        val fineLocGranted = false
         Log.i("SmartFleet", "Permissions result: notif=$notifGranted, location=$fineLocGranted")
     }
 
@@ -46,10 +46,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestAppPermissions() {
-        val permissions = mutableListOf(
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION,
-        )
+        val permissions = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             permissions.add(Manifest.permission.POST_NOTIFICATIONS)
         }
