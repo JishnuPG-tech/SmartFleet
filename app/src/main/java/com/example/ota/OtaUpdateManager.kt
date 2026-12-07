@@ -36,8 +36,8 @@ data class UpdateInfo(
 )
 
 object OtaUpdateManager {
-    private const val VERSION_JSON_URL = "https://raw.githubusercontent.com/JishnuPG-tech/SmartFleeet/main/version.json"
-    private const val GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/JishnuPG-tech/SmartFleeet/releases/latest"
+    private const val VERSION_JSON_URL = "https://raw.githubusercontent.com/JishnuPG-tech/SmartFleet/main/version.json"
+    private const val GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/JishnuPG-tech/SmartFleet/releases/latest"
 
     private val _updateInfo = MutableStateFlow<UpdateInfo?>(null)
     val updateInfo = _updateInfo.asStateFlow()

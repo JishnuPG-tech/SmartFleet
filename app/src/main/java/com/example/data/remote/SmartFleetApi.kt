@@ -343,12 +343,10 @@ object RemoteClientFactory {
 
     private fun edgeBaseUrl(): String? {
         val supa = BuildConfig.SUPABASE_URL.trim()
-        val raw = BuildConfig.NEXTJS_API_URL.trim().ifBlank {
-            if (supa.startsWith("https://") && !supa.contains("your-project.supabase.co")) {
-                "$supa/functions/v1/api/"
-            } else {
-                ""
-            }
+        val raw = if (supa.startsWith("https://") && !supa.contains("your-project.supabase.co")) {
+            "$supa/functions/v1/api/"
+        } else {
+            ""
         }
         if (!raw.startsWith("https://") || raw.contains("your-project.supabase.co")) return null
         return if (raw.endsWith("/")) raw else "$raw/"
